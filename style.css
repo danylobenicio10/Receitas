@@ -1,0 +1,321 @@
+/* Reset básico para ocupar 100% da tela */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #333333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Cabeçalho: Logo em cima e Menu embaixo */
+header {
+  width: 100%;
+  background-color: #fbff00;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.topo-logo {
+  text-align: center;
+  padding: 18px 0 12px 0;
+}
+
+.logo {
+  color: #340885;
+  font-size: 32px;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+/* Barra de Menu logo abaixo da logo */
+.menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  background-color: #340885;
+  padding: 12px 15px;
+}
+
+.menu a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.menu a:hover {
+  border-bottom: 3px solid #fbff00;
+}
+
+/* Área principal */
+.conteudo-tela-cheia {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  flex: 1;
+}
+
+/* Banner de destaque */
+.banner {
+  background-color: #ffffff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 30px;
+  border-top: 6px solid #340885;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.banner h1 {
+  color: #340885;
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 30px;
+}
+
+.banner h2 {
+  color: #444444;
+  font-size: 18px;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.banner p, .banner h3 {
+  color: #666666;
+  font-size: 15px;
+  font-weight: normal;
+  margin: 0;
+}
+
+/* Blocos de texto */
+.bloco {
+  background-color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  line-height: 1.6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.bloco h2, .bloco h3 {
+  color: #340885;
+  border-bottom: 2px solid #fbff00;
+  padding-bottom: 8px;
+  margin-top: 0;
+}
+
+.bloco a, .etapa a {
+  color: #340885;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.bloco a:hover, .etapa a:hover {
+  color: #5b18d6;
+}
+
+/* Lista interativa no início */
+.lista-interativa li {
+  padding: 8px 0;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.lista-interativa li:hover {
+  color: #340885;
+}
+
+.riscado {
+  text-decoration: line-through;
+  color: #999999;
+}
+
+button {
+  background-color: #340885;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #4b12b5;
+}
+
+/* Grade de cartões na página de Ingredientes */
+.grade-ingredientes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.card-ingrediente {
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  padding-bottom: 20px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+  border-bottom: 4px solid #fbff00;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease;
+}
+
+.card-ingrediente:hover {
+  transform: translateY(-4px);
+}
+
+/* Todas as fotos dos ingredientes na mesma proporção */
+.card-ingrediente img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.card-ingrediente h3 {
+  color: #340885;
+  margin: 16px 20px 8px 20px;
+  font-size: 19px;
+}
+
+.card-ingrediente p {
+  margin: 0 20px;
+  line-height: 1.5;
+  font-size: 14.5px;
+  color: #444444;
+}
+
+/* =========================================================
+   CAIXAS DAS ETAPAS (TEXTO NO TOPO E FOTOS NA MESMA PROPORÇÃO)
+   ========================================================= */
+.etapa {
+  background-color: #ffffff;
+  padding: 28px 32px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  border-left: 6px solid #340885;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  /* Divide 50% texto e 50% foto, alinhando tudo pelo TOPO */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "texto foto";
+  align-items: start;
+  gap: 32px;
+}
+
+/* Nas etapas pares (2, 4, 6...), inverte os lados */
+.etapa:nth-child(even) {
+  grid-template-areas: "foto texto";
+  border-left: none;
+  border-right: 6px solid #340885;
+}
+
+/* Mantém título, subtítulo e explicação colados no topo sem buracos */
+.etapa-texto {
+  grid-area: texto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: left;
+  padding-top: 4px;
+}
+
+/* Evita que <br> no HTML crie espaços gigantes entre título e texto */
+.etapa-texto br {
+  display: none;
+}
+
+.etapa h2 {
+  color: #340885;
+  margin: 0 0 6px 0;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.etapa h3 {
+  color: #666666;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #fbff00;
+}
+
+.etapa p {
+  margin: 0 0 10px 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #333333;
+}
+
+.etapa p:last-child {
+  margin-bottom: 0;
+}
+
+/* Todas as fotos das etapas na exata mesma proporção 16:9 */
+.etapa-img {
+  grid-area: foto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsivo para celular */
+@media (max-width: 768px) {
+  .etapa, .etapa:nth-child(even) {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "texto"
+      "foto";
+  }
+}
+
+/* Estilo padrão para as fotos dentro dos tópicos */
+.img-topico {
+  width: 100%;
+  max-width: 450px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 15px 0;
+  display: block;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Rodapé */
+footer {
+  width: 100%;
+  background-color: #222222;
+  color: #ffffff;
+  text-align: center;
+  padding: 25px 20px;
+  margin-top: 40px;
+  font-size: 14px;
+  border-top: 5px solid #fbff00;
+}
